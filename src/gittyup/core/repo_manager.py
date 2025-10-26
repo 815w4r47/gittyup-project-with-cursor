@@ -59,22 +59,24 @@ class RepositoryManager:
         Returns:
             Tuple of (scan_result, pull_results, summary)
         """
-        # Scan for repositories
-        scan_result = self.scanner.scan(path)
-        logger.info(f"Found {scan_result.repository_count} repositories")
+        with Timer() as timer:
+            # Scan for repositories
+            scan_result = self.scanner.scan(path)
+            logger.info(f"Found {scan_result.repository_count} repositories")
 
-        if scan_result.repository_count == 0:
-            logger.warning("No repositories found")
-            return scan_result, [], Summary()
+            if scan_result.repository_count == 0:
+                logger.warning("No repositories found")
+                return scan_result, [], Summary()
 
-        # Get full status for each repository
-        repositories = self._enrich_repositories(scan_result.repositories)
+            # Get full status for each repository
+            repositories = self._enrich_repositories(scan_result.repositories)
 
-        # Pull all repositories
-        pull_results = self._pull_all(repositories)
+            # Pull all repositories
+            pull_results = self._pull_all(repositories)
 
-        # Create summary
-        summary = self._create_summary(pull_results)
+            # Create summary
+            summary = self._create_summary(pull_results)
+            summary.duration = timer.elapsed
 
         return scan_result, pull_results, summary
 

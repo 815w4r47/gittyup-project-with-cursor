@@ -25,12 +25,12 @@ def test_cli_version():
 
 
 def test_cli_basic_execution():
-    """Test basic CLI execution (stub)."""
+    """Test basic CLI execution."""
     runner = CliRunner()
     result = runner.invoke(cli, ["."])
     assert result.exit_code == 0
     assert "Gitty Up" in result.output
-    assert "stub implementation" in result.output.lower()
+    assert "Found" in result.output or "No git repositories found" in result.output
 
 
 def test_cli_dry_run_flag():
